@@ -4,6 +4,7 @@
   --box-blue: #003b6f;      /* deep police-box blue */
   --box-dark: #002647;      /* trim / posts */
   --box-light: #0a4f8f;     /* panel highlights */
+  --highlight: #3b6fd4;     /* subpage border highlight */
   --glass: #e9f3ff;
   --lamp: #fff6c8;
   --night: #05070f;
@@ -122,10 +123,10 @@ body {
 .face.front > * { backface-visibility: hidden; }
 .face.front .door { backface-visibility: hidden; }
 .face.front .right-door { backface-visibility: visible; }  /* still see it once open */
-.face.front { transform: rotateY(0deg)   translateZ(118px); }
-.face.right { transform: rotateY(90deg)  translateZ(118px); }
-.face.back  { transform: rotateY(180deg) translateZ(118px); }
-.face.left  { transform: rotateY(-90deg) translateZ(118px); }
+.face.front { transform: rotateY(0deg)   translateZ(75px); }
+.face.right { transform: rotateY(90deg) translateZ(75px) translateX(6px); }
+.face.back  { transform: rotateY(180deg) translateZ(75px); }
+.face.left  { transform: rotateY(-90deg) translateZ(75px); }
 
 /* ---------- Roof lamp ---------- */
 .lamp {
@@ -315,7 +316,7 @@ body {
   content: '';
   position: absolute;
   width: 6px;
-  background-color: white;
+  background-color: var(--highlight);
   top: 0;
   bottom: 0;
   left: 50%;
@@ -337,8 +338,8 @@ body {
   width: 25px;
   height: 25px;
   right: -17px;
-  background-color: white;
-  border: 4px solid #0f33aa;
+  background-color: var(--night);
+  border: 4px solid var(--highlight);
   top: 15px;
   border-radius: 50%;
   z-index: 1;
@@ -363,9 +364,9 @@ body {
   width: 0;
   z-index: 1;
   right: 30px;
-  border: medium solid white;
+  border-style: solid;
   border-width: 10px 0 10px 10px;
-  border-color: transparent transparent transparent white;
+  border-color: transparent transparent transparent var(--highlight);
 }
 
 /* Add arrows to the right container (pointing left) */
@@ -377,9 +378,9 @@ body {
   width: 0;
   z-index: 1;
   left: 30px;
-  border: medium solid white;
+  border-style: solid;
   border-width: 10px 10px 10px 0;
-  border-color: transparent white transparent transparent;
+  border-color: transparent var(--highlight) transparent transparent;
 }
 
 /* Fix the circle for containers on the right side */
@@ -390,9 +391,18 @@ body {
 /* The actual content */
 .content-timeline {
   padding: 20px 30px;
-  background-color: rgb(14, 14, 14);
+  background: radial-gradient(circle at 50% 45%, #16213f 0%, var(--night) 70%);
   position: relative;
+  border: 2px solid var(--highlight);
   border-radius: 6px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.content-timeline:hover,
+.content-timeline:focus-within {
+  transform: scale(1.02);
+  border-color: var(--lamp);
+  box-shadow: 0 0 15px rgba(255, 246, 200, 0.4);
 }
 
 /* Media queries - Responsive timeline on screens less than 600px wide */
@@ -412,9 +422,8 @@ body {
   /* Make sure that all arrows are pointing leftwards */
   .container::before {
   left: 60px;
-  border: medium solid white;
   border-width: 10px 10px 10px 0;
-  border-color: transparent white transparent transparent;
+  border-color: transparent var(--highlight) transparent transparent;
   }
 
   /* Make sure all circles are at the same spot */
@@ -453,7 +462,7 @@ body.doctor-page {
   margin: 0 -20px 20px;
   padding: 12px 20px;
   background: var(--night);
-  border-bottom: 2px solid #3b6fd4;
+  border-bottom: 2px solid var(--highlight);
 }
 .site-nav a {
   color: #fff;
@@ -545,7 +554,7 @@ margin: 0 auto;
 .doctor-page .panel {
   display: none;
   background: rgb(0,38, 71, 0.085);
-  border: 2px solid #3b6fd4;
+  border: 2px solid var(--highlight);
   border-radius: 8px;
   padding: 24px 30px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
@@ -572,7 +581,7 @@ margin: 0 auto;
   color: #fff;
   text-decoration: none;
   font-weight: bold;
-  border: 1px solid #3b6fd4;
+  border: 1px solid var(--highlight);
   border-radius: 4px;
   transition: background 0.2s ease;
 }
