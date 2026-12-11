@@ -429,27 +429,30 @@ body {
 }
 /* Doctor detail pages (everything except index.html) makes the background and text suitable for dark theme */
 body.doctor-page {
-  color: #fff;
-}
-body.doctor-page { color: #fff; }
-
-body.doctor-page {
   display: block;
-  overflow: auto;
-  padding: 0 20px 40px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 100vh;
+  margin: 0;
+  padding: 75px 20px 40px;
+  background: radial-gradient(circle at 50% 45%, #16213f 0%, var(--night) 70%);
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 /* Navigation bar on subpages */
 .site-nav {
-  position: sticky;
+  position: center;
   top: 0;
-  z-index: 10;
+  left: 0;
+  width: center;
+  z-index: 100;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 20px;
   margin: 0 -20px 20px;
   padding: 12px 20px;
-  background: #05070f;
+  background: var(--night);
   border-bottom: 2px solid #3b6fd4;
 }
 .site-nav a {
@@ -461,4 +464,146 @@ body.doctor-page {
 .site-nav a:focus {
   color: #8fb4ff;
   text-decoration: underline;
+}
+/* subpages left and right colum setup */
+.two-col {
+display: flex;
+gap: 25px;
+align-items: flex-start;
+max-width: 1200px;
+margin: 0 auto;
+}
+/* keeps left side in center before clicking */
+.left-col {
+  flex: 1 1 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 120px);
+}
+/* active state when clicked */
+.two-col:has(.panel:target) .left-col {
+  flex: 0 0 180px;
+  min-height: auto;
+  position: sticky;
+  top: 80px;
+  justify-content: flex-start;
+}
+.trigger-list{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+/* moves to left once panel is open */
+.two-col:has(.panel:target) .trigger-list {
+  flex-direction: column;
+  gap: 16px
+}
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px;
+  background: var(--box-dark);
+  border: 2px solid var(--box-light);
+  border-radius: 8px;
+}
+.trigger:hover,
+.trigger:focus {
+  transform: scale(1.05);
+  border-color: var(--lamp);
+  box-shadow: 0 0 15px rgba(255, 246, 200, 0.4);
+}
+
+.trigger-img {
+  width:120px;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+}
+.tardis-img{
+  width: 150px;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+}
+/* hide right side when nothing is clicked */
+.right-col {
+  display: none;
+}
+/* open right column when left is clicked */
+.two-col.two-col:has(.panel:target) .right-col {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+/* styling to keep w/ main site themes */
+.panel {
+  display: none;
+  background: rgb(0,38, 71, 0.085);
+  border: 2px solid #3b6fd4;
+  border-radius: 8px;
+  padding: 24px 30px;
+  box-shadow: 0 8px 24px rgpa(0, 0, 0, 0.6);
+
+}
+
+.panel:target {
+  display: block;
+}
+.panel h3 {
+  margin-top: 0;
+  color: var(--glass);
+  border-bottom: 2px solid var(--box-light);
+}
+.panel a[href="#"]:hover {
+  background: var(--box-light);
+}
+/* Style the "Close" link so it matches site vars */
+.panel a[href="#"] {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 8px 16px;
+  background: var(--box-blue);
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  border: 1px solid #3b6fd4;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* responsive design things for cell phone and tablets */
+@media (max-width: 640px) {
+  body.doctor-page {
+    padding-top: 110px; 
+  }
+
+  .two-col:has(.panel:target) {
+    flex-direction: column;
+  }
+
+  .two-col:has(.panel:target) .left-col {
+    position: static;
+    flex: none;
+    width: 100%;
+  }
+
+  .two-col:has(.panel:target) .trigger-list {
+    flex-direction: row;
+    justify-content: center;
+  }
 }
