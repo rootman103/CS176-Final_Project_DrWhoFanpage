@@ -122,10 +122,10 @@ body {
 .face.front > * { backface-visibility: hidden; }
 .face.front .door { backface-visibility: hidden; }
 .face.front .right-door { backface-visibility: visible; }  /* still see it once open */
-.face.front { transform: rotateY(0deg)   translateZ(105px); }
-.face.right { transform: rotateY(90deg)  translateZ(105px); }
-.face.back  { transform: rotateY(180deg) translateZ(105px); }
-.face.left  { transform: rotateY(-90deg) translateZ(105px); }
+.face.front { transform: rotateY(0deg)   translateZ(118px); }
+.face.right { transform: rotateY(90deg)  translateZ(118px); }
+.face.back  { transform: rotateY(180deg) translateZ(118px); }
+.face.left  { transform: rotateY(-90deg) translateZ(118px); }
 
 /* ---------- Roof lamp ---------- */
 .lamp {
@@ -542,29 +542,29 @@ margin: 0 auto;
   min-width: 0;
 }
 /* styling to keep w/ main site themes */
-.panel {
+.doctor-page .panel {
   display: none;
   background: rgb(0,38, 71, 0.085);
   border: 2px solid #3b6fd4;
   border-radius: 8px;
   padding: 24px 30px;
-  box-shadow: 0 8px 24px rgpa(0, 0, 0, 0.6);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
 
 }
 
-.panel:target {
+.doctor-page .panel:target {
   display: block;
 }
-.panel h3 {
+.doctor-page .panel h3 {
   margin-top: 0;
   color: var(--glass);
   border-bottom: 2px solid var(--box-light);
 }
-.panel a[href="#"]:hover {
+.doctor-page .panel a[href="#"]:hover {
   background: var(--box-light);
 }
 /* Style the "Close" link so it matches site vars */
-.panel a[href="#"] {
+.doctor-page .panel a[href="#"] {
   display: inline-block;
   margin-top: 16px;
   padding: 8px 16px;
