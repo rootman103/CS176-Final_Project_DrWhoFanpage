@@ -501,7 +501,7 @@ margin: 0 auto;
 /* moves to left once panel is open */
 .two-col:has(.panel:target) .trigger-list {
   flex-direction: column;
-  gap: 16px
+  gap: 16px;
 }
 .trigger {
   display: inline-flex;
