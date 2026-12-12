@@ -390,11 +390,12 @@ body {
 
 /* The actual content */
 .content-timeline {
-  padding: 20px 30px;
+  padding: 24px 30px;
   background: radial-gradient(circle at 50% 45%, #16213f 0%, var(--night) 70%);
   position: relative;
   border: 2px solid var(--highlight);
-  border-radius: 6px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -403,6 +404,13 @@ body {
   transform: scale(1.02);
   border-color: var(--lamp);
   box-shadow: 0 0 15px rgba(255, 246, 200, 0.4);
+}
+
+.content-timeline h2 {
+  margin-top: 0;
+  color: var(--glass);
+  border-bottom: 2px solid var(--box-light);
+  padding-bottom: 8px;
 }
 
 /* Media queries - Responsive timeline on screens less than 600px wide */
