@@ -15,3 +15,17 @@
   s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
   document.head.appendChild(s);
 })();
+document.addEventListener("DOMContentLoaded", () => {
+  let footer = document.getElementById("site-footer");
+
+  if (!footer) {
+    footer = document.createElement("footer");
+    footer.id = "site-footer";
+    document.body.appendChild(footer);
+  }
+
+  footer.innerHTML =
+    '<p>Contents of this website are based on information from ' +
+    '<a href="https://en.wikipedia.org/wiki/Doctor_Who" target="_blank" rel="noopener noreferrer">' +
+    "Wikipedia</a>.</p>";
+});
